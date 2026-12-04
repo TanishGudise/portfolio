@@ -1,0 +1,659 @@
+/*
+  style.css: all the styling for the portfolio.
+
+  How this file is organized (top to bottom):
+    1. Design tokens (colors, fonts, spacing) as CSS variables
+    2. Base styles for the whole page
+    3. Header and navigation
+    4. Intro
+    5. Sections and About
+    6. Project cards and their SVG illustrations
+    7. Contact
+    8. Footer
+    9. Small screens (phones)
+   10. Reduced motion
+*/
+
+/* ---------- 1. Design tokens ----------
+   Change a value here and it updates everywhere it's used. */
+:root {
+  --bg: #ffffff;          /* page background */
+  --ink: #111111;         /* main text, near-black */
+  --muted: #5c5c5c;       /* secondary text */
+  --line: #e7e7e7;        /* thin borders and dividers */
+  --soft: #f7f7f5;        /* very light panel background */
+  --accent: #ff4a1c;      /* the one accent color: vermilion */
+
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --max-width: 1080px;    /* how wide the content can get on big screens */
+  --gutter: 24px;         /* space on the left/right edges */
+  --radius: 14px;         /* corner rounding for cards */
+}
+
+/* ---------- 2. Base styles ---------- */
+
+/* Make width/height include padding and borders, which is easier to reason about */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;       /* nav links glide to their section */
+  scroll-padding-top: 80px;      /* leave room for the sticky header when jumping */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* A clear outline when moving around with the keyboard */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* .container centers the content and keeps it from getting too wide */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* The "Skip to content" link stays off-screen until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 14px;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 8px;
+}
+
+/* ---------- 3. Header and navigation ---------- */
+.site-header {
+  position: sticky;              /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+/* A small vermilion dot after the name */
+.logo::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+/* script.js adds the "active" class to the link for the section you're reading */
+nav a:hover,
+nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- 4. Intro ---------- */
+.intro {
+  padding-top: 112px;
+  padding-bottom: 96px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.intro h1 {
+  font-size: clamp(34px, 5.6vw, 64px); /* grows with the screen, between 34px and 64px */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+
+.lede {
+  margin-top: 28px;
+  max-width: 58ch;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.button:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* The main button: vermilion with near-black text (more readable than white on this color) */
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- 5. Sections and About ---------- */
+.section {
+  padding-top: 88px;
+  padding-bottom: 32px;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-bottom: 18px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;  /* text on the left, facts on the right */
+  gap: 56px;
+}
+
+.about-text p {
+  max-width: 62ch;
+}
+
+.facts {
+  margin: 0;
+  padding: 24px;
+  background: var(--soft);
+  border-radius: var(--radius);
+  align-self: start;
+}
+
+.facts div + div {
+  margin-top: 18px;
+}
+
+.facts dt {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+/* ---------- 6. Project cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* two cards per row on wide screens */
+  gap: 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--ink);
+}
+
+.card-art {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.card-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-body {
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.card-details {
+  margin: 0 0 20px;
+  font-size: 15.5px;
+}
+
+.card-details dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.card-details dt:first-child {
+  margin-top: 0;
+}
+
+.card-details dd {
+  margin: 4px 0 0;
+}
+
+/* The little "pill" tags for tools and languages */
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+}
+
+/* margin-top: auto pushes links to the bottom of the card so they line up across cards */
+.card-link,
+.card-links {
+  margin-top: auto;
+}
+
+.card-link {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.card-links .card-link {
+  margin-top: 0;
+}
+
+/* --- SVG illustration styles ---
+   The SVGs in index.html use these class names instead of hard-coded colors,
+   so all illustrations share the same palette. */
+.card-art .stroke,
+.card-art .grid rect {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.card-art .wall {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.card-art .accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-art .accent-fill {
+  fill: var(--accent);
+}
+
+.card-art .thin line {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+
+.card-art .thick {
+  stroke: var(--accent);
+  stroke-width: 12;
+}
+
+.card-art .spans rect {
+  fill: var(--ink);
+  opacity: 0.85;
+}
+
+.card-art .divider {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.card-art .check {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-art .svg-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+.card-art .svg-small {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--muted);
+}
+
+.card-art .svg-accent-text {
+  fill: var(--ink);
+}
+
+.card-art .svg-score {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.card-art .svg-bad {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+/* Cards fade up gently as they scroll into view.
+   This only applies when JavaScript is running (script.js adds the "js" class),
+   so the cards are always visible if scripts are off. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 7. Contact ---------- */
+.contact-intro {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+
+.contact-label {
+  width: 110px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.contact-list a {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  word-break: break-word;   /* long addresses wrap instead of overflowing on phones */
+}
+
+.copy-button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--ink);
+}
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  margin-top: 96px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* ---------- 9. Small screens ----------
+   Everything below only applies when the screen is narrower than the given width. */
+@media (max-width: 860px) {
+  .cards {
+    grid-template-columns: 1fr;   /* one card per row */
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;   /* facts go below the text */
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .header-inner {
+    height: 56px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .intro {
+    padding-top: 64px;
+    padding-bottom: 56px;
+  }
+
+  .lede {
+    font-size: 17px;
+  }
+
+  .section {
+    padding-top: 64px;
+  }
+
+  .section-title {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  .card-body {
+    padding: 20px 20px 24px;
+  }
+
+  .card h3 {
+    font-size: 21px;
+  }
+
+  .contact-list li {
+    font-size: 16px;
+  }
+
+  .contact-label {
+    width: 100%;   /* label sits on its own line above the link */
+  }
+}
+
+/* ---------- 10. Reduced motion ----------
+   If someone has asked their device to reduce motion, turn animations off. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal,
+  .button,
+  .card {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

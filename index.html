@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!--
+  Tanish Gudise: personal portfolio.
+  This is the only page on the site. It's plain HTML: no framework, no build step.
+  The styles live in style.css and the small bits of behavior live in script.js.
+-->
+<html lang="en">
+<head>
+  <!-- Basic page setup: character set and mobile-friendly scaling -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- What shows up in the browser tab and in search results / link previews -->
+  <title>Tanish Gudise</title>
+  <meta name="description" content="Tanish Gudise, CS senior at Carnegie Mellon. I find where AI systems fail silently or get measured wrong, and build checks that can't be gamed.">
+  <meta property="og:title" content="Tanish Gudise">
+  <meta property="og:description" content="I find where AI systems fail silently or get measured wrong, and build checks that can't be gamed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tanishgudise.github.io/portfolio/">
+
+  <!-- A tiny favicon drawn inline as SVG, so there's no extra image file to manage -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff4a1c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23111'%3ET%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts from Google Fonts: Space Grotesk for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- A hidden link for keyboard users: pressing Tab first lets them jump past the menu -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">Tanish Gudise</a>
+      <nav aria-label="Main">
+        <!-- Each link jumps to the section with the matching id further down the page -->
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== INTRO ===================== -->
+    <section class="intro container" id="top">
+      <p class="eyebrow">CS + Business (AI) &middot; Carnegie Mellon &middot; May 2027</p>
+      <h1>I find where AI systems fail silently or get measured wrong, and build checks that can't&nbsp;be&nbsp;gamed.</h1>
+      <p class="lede">I look for real bugs in real AI systems: wrong answers from fast GPU kernels, graders that reward the wrong thing, slow handoffs in model serving. Then I send the fix upstream.</p>
+      <div class="actions">
+        <a class="button button-primary" href="#projects">See my work</a>
+        <a class="button" href="mailto:tgudise@andrew.cmu.edu">Email me</a>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section container" id="about">
+      <h2 class="section-title"><span class="section-number">01</span> About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a senior at Carnegie Mellon studying Computer Science, with an additional major in Business Administration (AI concentration). I graduate in May 2027.</p>
+          <p>Most of my work starts with a number nobody double-checked. A kernel that's fast but occasionally returns the wrong answer. A grader that pays out without the task being solved. A transfer that's quietly more than ten times slower than it needs to be. I build the check that catches the problem, measure it carefully, and contribute the fix back to the project it came from.</p>
+        </div>
+        <!-- A short list of quick facts, shown beside the text on wide screens and below it on phones -->
+        <dl class="facts">
+          <div><dt>Now</dt><dd>CS senior, Carnegie Mellon</dd></div>
+          <div><dt>Summer 2026</dt><dd>AI infrastructure intern, Airbnb (return offer)</dd></div>
+          <div><dt>Focus</dt><dd>Evaluation, correctness, inference infrastructure</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section container" id="projects">
+      <h2 class="section-title"><span class="section-number">02</span> Projects</h2>
+
+      <!--
+        Each project is an <article class="card">. They all follow the same pattern:
+          1. an SVG illustration (drawn with simple shapes, right here in the HTML)
+          2. a title and a short label
+          3. "What it was", "Why it mattered", and "What I used"
+        To add a project, copy one <article> block and change the text.
+      -->
+      <div class="cards">
+
+        <!-- ---------- Project 1: Rewardproof ---------- -->
+        <article class="card reveal">
+          <div class="card-art">
+            <!-- Illustration: a grader (the box) with a gap in its wall, and an arrow slipping through the gap -->
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: an arrow slipping through a gap in a grader's wall">
+              <rect x="150" y="30" width="130" height="120" rx="10" class="stroke" />
+              <text x="215" y="82" class="svg-label" text-anchor="middle">grader</text>
+              <text x="215" y="108" class="svg-score" text-anchor="middle">1.0</text>
+              <!-- the wall with a gap: two short lines instead of one long one -->
+              <line x1="150" y1="40" x2="150" y2="78" class="wall" />
+              <line x1="150" y1="104" x2="150" y2="140" class="wall" />
+              <path d="M 30 91 C 80 91, 110 91, 168 91" class="accent-stroke" />
+              <path d="M 160 83 L 170 91 L 160 99" class="accent-stroke" />
+              <circle cx="30" cy="91" r="6" class="accent-fill" />
+              <text x="30" y="122" class="svg-label" text-anchor="middle">cheat</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">Course project &middot; CMU 70-445</p>
+            <h3>Rewardproof</h3>
+            <dl class="card-details">
+              <dt>What it was</dt>
+              <dd>An audit for the graders in AI training environments. It looks for loopholes a model could use to earn a full score without solving the task. One AI is told to cheat; a person reviews every hit and confirms what's real.</dd>
+              <dt>Why it mattered</dt>
+              <dd>I scanned 10 public environments and found 11 confirmed loopholes in 4 of them, for $7.39 in total. One maintainer confirmed the report and is shipping a fix.</dd>
+              <dt>What I used</dt>
+              <dd>
+                <ul class="chips">
+                  <li>Python</li><li>Docker</li><li>Claude</li><li>Stripe</li><li>Vercel</li>
+                </ul>
+              </dd>
+            </dl>
+            <a class="card-link" href="https://rewardproof.vercel.app" target="_blank" rel="noopener">rewardproof.vercel.app <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </article>
+
+        <!-- ---------- Project 2: GPU kernel correctness harness ---------- -->
+        <article class="card reveal">
+          <div class="card-art">
+            <!-- Illustration: a grid of memory cells filled with NaN "poison"; one cell is wrong and highlighted -->
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: a grid of memory cells, one of them flagged as wrong">
+              <g class="grid">
+                <rect x="60"  y="30"  width="40" height="34" rx="4" /><rect x="110" y="30"  width="40" height="34" rx="4" />
+                <rect x="160" y="30"  width="40" height="34" rx="4" /><rect x="210" y="30"  width="40" height="34" rx="4" />
+                <rect x="60"  y="73"  width="40" height="34" rx="4" /><rect x="110" y="73"  width="40" height="34" rx="4" />
+                <rect x="210" y="73"  width="40" height="34" rx="4" />
+                <rect x="60"  y="116" width="40" height="34" rx="4" /><rect x="110" y="116" width="40" height="34" rx="4" />
+                <rect x="160" y="116" width="40" height="34" rx="4" /><rect x="210" y="116" width="40" height="34" rx="4" />
+              </g>
+              <text x="80"  y="52" class="svg-small" text-anchor="middle">NaN</text>
+              <text x="230" y="95" class="svg-small" text-anchor="middle">NaN</text>
+              <text x="130" y="138" class="svg-small" text-anchor="middle">NaN</text>
+              <!-- the one bad cell -->
+              <rect x="160" y="73" width="40" height="34" rx="4" class="accent-fill" />
+              <text x="180" y="96" class="svg-bad" text-anchor="middle">&#8800;</text>
+              <text x="282" y="96" class="svg-label" text-anchor="middle">fp64</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">Personal &middot; open source</p>
+            <h3>GPU kernel correctness harness</h3>
+            <dl class="card-details">
+              <dt>What it was</dt>
+              <dd>A test harness for GPU kernels. It checks every output against a float64 reference, fills memory with NaNs first so a kernel that reads stale or leftover data fails loudly, and replays runs to make sure results are deterministic.</dd>
+              <dt>Why it mattered</dt>
+              <dd>It found silent wrong-result bugs in FlashInfer and SGLang, and I sent fixes upstream. It also caught a stale read in the Hazy Research megakernel: 26 of 1,000 generations came out wrong, and 0 of 1,000 with the fix.</dd>
+              <dt>What I used</dt>
+              <dd>
+                <ul class="chips">
+                  <li>CUDA</li><li>Python</li><li>PyTorch</li>
+                </ul>
+              </dd>
+            </dl>
+            <p class="card-links">
+              <a class="card-link" href="https://github.com/flashinfer-ai/flashinfer/pull/9347" target="_blank" rel="noopener">FlashInfer PR <span aria-hidden="true">&#8599;</span></a>
+              <a class="card-link" href="https://github.com/sgl-project/sglang/pull/49764" target="_blank" rel="noopener">SGLang PR <span aria-hidden="true">&#8599;</span></a>
+              <a class="card-link" href="https://github.com/HazyResearch/Megakernels/issues/15" target="_blank" rel="noopener">Megakernel report <span aria-hidden="true">&#8599;</span></a>
+            </p>
+          </div>
+        </article>
+
+        <!-- ---------- Project 3: vLLM disaggregated serving ---------- -->
+        <article class="card reveal">
+          <div class="card-art">
+            <!-- Illustration: prefill worker to decode worker; many thin transfers before, one thick transfer after -->
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: many small transfers between two GPU workers replaced by one large transfer">
+              <rect x="20"  y="45" width="80" height="90" rx="10" class="stroke" />
+              <rect x="220" y="45" width="80" height="90" rx="10" class="stroke" />
+              <text x="60"  y="156" class="svg-label" text-anchor="middle">prefill</text>
+              <text x="260" y="156" class="svg-label" text-anchor="middle">decode</text>
+              <!-- before: lots of thin lines -->
+              <g class="thin">
+                <line x1="104" y1="56" x2="216" y2="56" /><line x1="104" y1="63" x2="216" y2="63" />
+                <line x1="104" y1="70" x2="216" y2="70" /><line x1="104" y1="77" x2="216" y2="77" />
+              </g>
+              <!-- after: one thick accent arrow -->
+              <line x1="104" y1="112" x2="204" y2="112" class="thick" />
+              <path d="M 200 102 L 214 112 L 200 122 Z" class="accent-fill" />
+              <text x="160" y="45" class="svg-small" text-anchor="middle">72.3 ms</text>
+              <text x="160" y="98" class="svg-small svg-accent-text" text-anchor="middle">5.5 ms</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">Open source &middot; vLLM PR #66970</p>
+            <h3>vLLM disaggregated serving</h3>
+            <dl class="card-details">
+              <dt>What it was</dt>
+              <dd>In disaggregated serving, one GPU worker processes the prompt (prefill) and another generates the reply (decode), so the model's KV cache has to move between them. My change lets that cache move as a few large transfers instead of many small ones.</dd>
+              <dt>Why it mattered</dt>
+              <dd>The handoff between prefill and decode workers dropped from 72.3 ms to 5.5 ms, about 13x faster, which means a user waits less before the first word of a reply.</dd>
+              <dt>What I used</dt>
+              <dd>
+                <ul class="chips">
+                  <li>Python</li><li>CUDA</li><li>vLLM</li>
+                </ul>
+              </dd>
+            </dl>
+            <a class="card-link" href="https://github.com/vllm-project/vllm/pull/66970" target="_blank" rel="noopener">vllm-project/vllm#66970 <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </article>
+
+        <!-- ---------- Project 4: Airbnb internship ---------- -->
+        <article class="card reveal">
+          <div class="card-art">
+            <!-- Illustration: a trace "waterfall" (timed steps of one request) next to a column of check marks -->
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: a request trace with timed steps, and a column of evaluation checks">
+              <g class="spans">
+                <rect x="24" y="34"  width="170" height="14" rx="3" />
+                <rect x="40" y="58"  width="60"  height="14" rx="3" />
+                <rect x="104" y="82" width="70"  height="14" rx="3" />
+                <rect x="60" y="130" width="120" height="14" rx="3" />
+              </g>
+              <rect x="112" y="106" width="56" height="14" rx="3" class="accent-fill" />
+              <line x1="222" y1="28" x2="222" y2="152" class="divider" />
+              <path d="M 246 48 l 8 8 l 16 -16"   class="check" />
+              <path d="M 246 88 l 8 8 l 16 -16"   class="check" />
+              <path d="M 246 128 l 8 8 l 16 -16"  class="check" />
+              <text x="284" y="54" class="svg-small">eval</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">Internship &middot; Summer 2026</p>
+            <h3>AI infrastructure intern, Airbnb</h3>
+            <dl class="card-details">
+              <dt>What it was</dt>
+              <dd>I added tracing across an LLM agent's inference pipeline and built an evaluation harness for the agent's outputs.</dd>
+              <dt>Why it mattered</dt>
+              <dd>Tracing makes every step of a request visible, and the evaluation harness turns "is the agent getting better?" into a check you can rerun. I received a full-time return offer.</dd>
+              <dt>What I used</dt>
+              <dd>
+                <ul class="chips">
+                  <li>OpenTelemetry</li><li>LLM agents</li><li>Evaluation</li>
+                </ul>
+              </dd>
+            </dl>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section container" id="contact">
+      <h2 class="section-title"><span class="section-number">03</span> Contact</h2>
+      <p class="contact-intro">The best way to reach me is email. I'm glad to talk about evaluation, correctness, or inference work.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Email</span>
+          <a href="mailto:tgudise@andrew.cmu.edu">tgudise@andrew.cmu.edu</a>
+          <!-- This button copies the email address; script.js makes it work -->
+          <button class="copy-button" type="button" data-copy="tgudise@andrew.cmu.edu">Copy</button>
+        </li>
+        <li>
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/tanish-gudise" target="_blank" rel="noopener">linkedin.com/in/tanish-gudise</a>
+        </li>
+        <li>
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/TanishGudise" target="_blank" rel="noopener">github.com/TanishGudise</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <!-- script.js fills in the current year inside the <span> -->
+      <p>&copy; <span id="year">2026</span> Tanish Gudise</p>
+      <p>Built with Claude Code.</p>
+    </div>
+  </footer>
+
+  <!-- Load the script last so the page content shows up first -->
+  <script src="script.js"></script>
+</body>
+</html>
